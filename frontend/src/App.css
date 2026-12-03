@@ -1,0 +1,286 @@
+/* =====================================================
+   VibeWall theme
+   Most of the layout and styling comes from Bootstrap 5 classes in the JSX.
+   This file only (1) re-colours Bootstrap's theme variables to the VibeWall
+   indigo, and (2) adds the few things Bootstrap has no class for
+   (bottom-sheet modals, scrolling filter row, avatar sizes, small animations).
+   ===================================================== */
+
+/* ---------- 1. Bootstrap theme overrides ---------- */
+:root {
+  --bs-primary: #4f46e5;
+  --bs-primary-rgb: 79, 70, 229;
+  --bs-primary-text-emphasis: #3730a3;
+  --bs-primary-bg-subtle: #eef2ff;
+  --bs-primary-border-subtle: #c7d2fe;
+  --bs-link-color: #4f46e5;
+  --bs-link-color-rgb: 79, 70, 229;
+  --bs-link-hover-color: #4338ca;
+  --bs-link-hover-color-rgb: 67, 56, 202;
+
+  --bs-body-font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --bs-body-bg: #f3f5f9;
+  --bs-body-color: #1e293b;
+  --bs-secondary-color: #64748b;
+  --bs-tertiary-bg: #f8fafc;
+  --bs-border-color: #e2e8f0;
+  --bs-border-radius: 0.75rem;
+  --bs-border-radius-lg: 1rem;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Page keeps --bs-body-bg; cards and modals sit on pure white */
+.card {
+  --bs-card-bg: #fff;
+}
+.modal {
+  --bs-modal-bg: #fff;
+}
+
+.btn-primary {
+  --bs-btn-bg: #4f46e5;
+  --bs-btn-border-color: #4f46e5;
+  --bs-btn-hover-bg: #4338ca;
+  --bs-btn-hover-border-color: #4338ca;
+  --bs-btn-active-bg: #3730a3;
+  --bs-btn-active-border-color: #3730a3;
+  --bs-btn-disabled-bg: #4f46e5;
+  --bs-btn-disabled-border-color: #4f46e5;
+  --bs-btn-focus-shadow-rgb: 79, 70, 229;
+  --bs-btn-font-weight: 600;
+}
+
+.btn-outline-primary {
+  --bs-btn-color: #4f46e5;
+  --bs-btn-border-color: #c7d2fe;
+  --bs-btn-hover-bg: #eef2ff;
+  --bs-btn-hover-color: #4f46e5;
+  --bs-btn-hover-border-color: #c7d2fe;
+  --bs-btn-active-bg: #eef2ff;
+  --bs-btn-active-color: #4f46e5;
+  --bs-btn-active-border-color: #a5b4fc;
+}
+
+.nav-pills {
+  --bs-nav-pills-link-active-bg: #4f46e5;
+  --bs-nav-link-color: #64748b;
+  --bs-nav-link-hover-color: #4f46e5;
+}
+
+.dropdown-menu {
+  --bs-dropdown-link-hover-bg: #eef2ff;
+  --bs-dropdown-link-hover-color: #4f46e5;
+  --bs-dropdown-link-active-bg: #4f46e5;
+}
+
+.form-control:focus,
+.form-select:focus,
+.form-control:focus-within {
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 0.2rem rgba(79, 70, 229, 0.15);
+}
+
+/* Thumb-friendly tap target for buttons and inputs (40px minimum) */
+.vw-tap {
+  min-height: 40px;
+}
+
+/* ---------- 2. Header ---------- */
+.vw-glass {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.vw-brand-badge {
+  width: 38px;
+  height: 38px;
+  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+  box-shadow: 0 4px 10px rgba(79, 70, 229, 0.25);
+}
+
+/* Navbar search: full-width second row on phones, inline on desktop */
+.vw-nav-search {
+  flex: 1 1 100%;
+}
+@media (min-width: 992px) {
+  .vw-nav-search {
+    flex: 0 1 300px;
+    margin-left: auto;
+  }
+}
+
+/* Topic filter row: scrolls sideways on phones with a fade on the right edge */
+.vw-filter-row {
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  min-width: 0;
+  mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent);
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent);
+  padding-right: 24px;
+}
+.vw-filter-row::-webkit-scrollbar {
+  display: none;
+}
+@media (min-width: 992px) {
+  .vw-filter-row {
+    mask-image: none;
+    -webkit-mask-image: none;
+    padding-right: 0;
+  }
+}
+
+/* ---------- 3. Cards & avatars ---------- */
+.vw-post-card {
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.vw-post-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06) !important;
+}
+
+/* Initials avatar (colour is set inline from the user's name) */
+.vw-avatar {
+  width: 44px;
+  height: 44px;
+  font-size: 0.95rem;
+}
+.vw-avatar-sm {
+  width: 34px;
+  height: 34px;
+  font-size: 0.78rem;
+}
+.vw-avatar-xs {
+  width: 30px;
+  height: 30px;
+  font-size: 0.7rem;
+}
+.vw-avatar-lg {
+  width: 80px;
+  height: 80px;
+  font-size: 1.6rem;
+}
+
+/* Square icon tile used in modal headers and the confirm dialog */
+.vw-icon-tile {
+  width: 44px;
+  height: 44px;
+  font-size: 1.2rem;
+}
+.vw-icon-tile-lg {
+  width: 64px;
+  height: 64px;
+  font-size: 1.6rem;
+}
+
+/* Heart "pop" when liking */
+.vw-pop i {
+  animation: vw-pop 0.35s ease;
+}
+@keyframes vw-pop {
+  40% {
+    transform: scale(1.35);
+  }
+}
+
+/* ---------- 4. Tags input (looks like a .form-control) ---------- */
+.vw-tag-input {
+  cursor: text;
+  min-height: 44px;
+}
+.vw-tag-input input {
+  flex: 1 1 90px;
+  min-width: 90px;
+  outline: none;
+}
+
+/* ---------- 5. Modals ---------- */
+/* The Bootstrap .modal markup is used; React decides when it is shown. */
+.vw-modal .modal-content {
+  box-shadow: 0 30px 80px rgba(15, 23, 42, 0.3);
+  animation: vw-modal-in 0.25s cubic-bezier(0.2, 0.9, 0.3, 1.15) both;
+}
+.vw-modal-backdrop {
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+.vw-dialog-sm {
+  max-width: 440px;
+}
+.vw-modal-grip {
+  display: none;
+}
+@keyframes vw-modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Phones (< 576px): modals slide up from the bottom as bottom sheets */
+@media (max-width: 575.98px) {
+  .vw-modal .modal-dialog {
+    margin: 0;
+    max-width: none;
+    min-height: 100%;
+    align-items: flex-end;
+  }
+  .vw-modal .modal-content {
+    max-height: 92vh;
+    overflow-y: auto;
+    border-radius: 1.4rem 1.4rem 0 0;
+    animation: vw-sheet-in 0.3s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+  }
+  .vw-modal-grip {
+    display: block;
+    width: 44px;
+    height: 5px;
+    margin: 0 auto 0.9rem;
+  }
+}
+@keyframes vw-sheet-in {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+/* ---------- 6. Dropdown & toasts ---------- */
+.vw-menu {
+  min-width: 220px;
+  animation: vw-menu-in 0.15s ease both;
+}
+@keyframes vw-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.vw-toast {
+  animation: vw-toast-in 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.15) both;
+}
+@keyframes vw-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
